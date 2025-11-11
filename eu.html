@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Íris Sousa</title> <link rel="shortcut icon" href="c:\Users\irisrodrigues-ieg\Downloads\Group 3 (1).png" type="image/x-icon">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+  cursor: url('https://m.media-amazon.com/images/I/41gonzUXr1L._AC_UF894,1000_QL80_.jpg'), auto;
+  }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      background-color: #650101;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 50px 20px;
+      min-height: 100vh;
+    }
+
+    .card {
+      background-color: #230202d4;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      align-items: center;
+      max-width: 900px;
+    }
+
+    .text h1 {
+      font-size: 2.5rem;
+      color: #fff5f5;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #fff;
+      width: 0;
+      animation: typing 4s steps(30, end) forwards, blink 0.7s infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    .text p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 450px;
+      margin-top: 20px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+
+    .text p.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    img {
+      max-width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+      transition: all 0.4s ease;
+      cursor: zoom-in;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+    }
+
+    .toggle-btn {
+      margin-top: 20px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      color: #fff;
+      background: linear-gradient(90deg, #d90429, #ef233c);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+      transition: 0.3s ease-in-out;
+    }
+
+    .toggle-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(255, 0, 0, 0.9);
+    }
+
+    /* Modal */
+    #modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    #modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 15px;
+    }
+
+    /* Partículas */
+    canvas {
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        flex-direction: column;
+      }
+
+      img {
+        width: 100%;
+      }
+
+      .text p {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Fundo de partículas -->
+<canvas class="background" id="particles"></canvas>
+
+<div class="container">
+  <div class="card">
+    <div class="text">
+      <h1>Íris Sousa Rodrigues</h1>
+      <p id="descricao">
+        Sou Íris, estudante do 1º ano do ensino médio no Instituto Germinare. Conheci a escola por meio da minha mãe, que sempre acreditou no meu potencial e me incentivou a buscar oportunidades que unissem educação de qualidade com desenvolvimento pessoal e profissional.<br /><br />
+        Desde o processo seletivo, abracei o desafio com curiosidade e vontade de aprender. Durante essa caminhada, fui descobrindo o quanto gosto de tecnologia e de criar coisas novas. Gosto de colocar a mão na massa e pensar em soluções que façam sentido de verdade. Mesmo sendo mais quieta, me envolvo com aquilo que acredito e tento sempre trazer ideias criativas para o que faço.
+      </p>
+      <button class="toggle-btn" onclick="toggleTexto()">Mostrar descrição</button>
+    </div>
+    <div class="image">
+      <img id="foto" src="" alt="Foto" />
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div id="modal" onclick="fecharModal()">
+  <img id="modal-img" src="" alt="Zoom da foto" />
+</div>
+
+
+<script>
+  const texto = document.getElementById("descricao");
+  const botao = document.querySelector(".toggle-btn");
+
+  function toggleTexto() {
+    texto.classList.toggle("visible");
+    botao.textContent = texto.classList.contains("visible") ? "Esconder descrição" : "Mostrar descrição";
+  }
+
+  // Modal da imagem
+  const img = document.getElementById("foto");
+  const modal = document.getElementById("modal");
+  const modalImg = document.getElementById("modal-img");
+
+  img.addEventListener("click", () => {
+    modal.style.display = "flex";
+    modalImg.src = img.src;
+  });
+
+  function fecharModal() {
+    modal.style.display = "none";
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") fecharModal();
+  });
+
+  // Partículas no fundo
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+
+  for (let i = 0; i < 80; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2 + 1,
+      dx: (Math.random() - 0.5) * 0.8,
+      dy: (Math.random() - 0.5) * 0.8
+    });
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let p of particles) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff22";
+      ctx.fill();
+
+      p.x += p.dx;
+      p.y += p.dy;
+
+      if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    }
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+</script>
+</body>
+</html>

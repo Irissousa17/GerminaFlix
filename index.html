@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="">
+    <link rel="stylesheet" href="style.css">
+    <title>Germinaflix</title> <link rel="shortcut icon" href="c:\Users\irisrodrigues-ieg\Downloads\Group 3 (1).png" type="image/x-icon">
+</head>
+<body style="background-color: black;">
+    <header>
+        <div>
+        <img   style="width: 300px;"    src="2c6e6a7c88fd163fc1bcbff9a4246a99.png" alt="">
+        <div>
+            <div class="container" style="color: white; font-family: Arial, Helvetica, sans-serif; display: flex; justify-content: flex-start; gap: 60px; padding: 20px;">
+                <span class="word">Início</span>
+                <span class="word">Filmes</span>
+                <span class="word">Séries</span>
+                <span class="word">Recomendados</span>
+                <span class="word">Minha lista</span>
+              </div>    
+            
+                <!-- caixa de pesquisa no canto -->
+<div class="search-box">
+    <input type="text" placeholder="Buscar...">
+  </div>
+  
+  <!-- botão e formulário em linha -->
+  <div class="actions">
+    <button class="action-btn" onclick="changeText()">Clique aqui</button>
+  
+    <form id="emailForm" class="email-form">
+      <label for="email">Email:</label>
+      <input type="email" id="email" required placeholder="Digite seu email">
+      <button type="submit" class="submit-btn">Enviar</button>
+    </form>
+  
+    <button class="modal-button" onclick="showModal()">Sair</button>
+  </div>
+  
+  <!-- modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <p>Sair</p>
+      <button class="modal-button modal-button-close" onclick="closeModal()">Fechar</button>
+    </div>
+  </div>
+  
+  <!-- estilo -->
+  <style>
+    style {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #000;
+      color: white;
+    }
+  
+    .header {
+      display: flex;
+      align-items: center;
+      background-color: #111;
+      padding: 20px 40px;
+    }
+  
+    .logo {
+      font-size: 36px;
+      font-weight: bold;
+      color: #e50914;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+  
+    .logo:hover {
+      transform: scale(1.1);
+    }
+  
+     /* caixinha de pesquisa no canto   */
+    .search-box {
+      position: absolute;
+      top: 25px;
+      right: 40px;
+    }
+  
+    .search-box input {
+      padding: 10px;
+      border-radius: 5px;
+      border: 2px solid #e50914;
+      background-color: #222;
+      color: white;
+      width: 200px;
+    }
+  
+    .actions {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 30px;
+      padding: 30px 40px;
+      flex-wrap: nowrap;
+    }
+  
+    .action-btn,
+    .modal-button,
+    .submit-btn {
+      background-color: #e50914;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+  
+    .action-btn:hover,
+    .modal-button:hover,
+    .submit-btn:hover {
+      background-color: #b40610;
+      transform: scale(1.05);
+    }
+  
+    .email-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  
+    .email-form input {
+      padding: 10px;
+      border: 2px solid #e50914;
+      border-radius: 5px;
+      background-color: white;
+      color: black;
+    }
+  
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+    }
+  
+    .modal-content {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      color: black;
+      box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+    }
+  
+    .modal-button-close {
+      background-color: #770c0c;
+    }
+  
+    .modal-button-close:hover {
+      background-color: #ff3333;
+    }
+  </style>
+  <!-- LOADER ANIMADO -->
+<div id="loader" class="loader"></div>
+
+<style>
+   /* Loader giratório  */
+  .loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+
+  .loader::after {
+    content: "";
+    width: 50px;
+    height: 50px;
+    border: 6px solid #e50914;
+    border-top: 6px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* EFEITOS GLOW EM HOVER (animação 2) */
+  .action-btn,
+  .modal-button,
+  .submit-btn,
+  .email-form input {
+    background-color: #e50914;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+  }
+
+  .action-btn:hover,
+  .modal-button:hover,
+  .submit-btn:hover {
+    background-color: #b40610;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #e50914;
+  }
+
+  .email-form input:hover {
+    box-shadow: 0 0 10px #e50914;
+  }
+</style>
+
+<script>
+  // Esconde o loader após o carregamento da página
+  window.addEventListener("load", function () {
+    const loader = document.getElementById("loader");
+    loader.style.display = "none";
+  });
+</script>
+<div class="slideshow-container">
+    <div class="slide fade" style="background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAA1BMVEUAAACnej3aAAAALElEQVR4nO3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgZViQAAd2fpbUAAAAASUVORK5CYII=');"></div>
+    <div class="slide fade" style="background-image: url('');"></div>
+</div>
+
+<style>
+  .slideshow-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: -1;
+      overflow: hidden;
+  }
+
+  .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      animation: fade 15s infinite;
+  }
+
+  .slide:nth-child(1) {
+      animation-delay: 0s;
+  }
+
+  .slide:nth-child(2) {
+      animation-delay: 5s;
+  }
+
+  .slide:nth-child(3) {
+      animation-delay: 10s;
+  }
+
+  @keyframes fade {
+      0% { opacity: 0; }
+      10% { opacity: 1; }
+      30% { opacity: 1; }
+      40% { opacity: 0; }
+      100% { opacity: 0; }
+  }
+</style>
+
+<h2  style="font-family: Arial, Helvetica, sans-serif;color: white;" >Mais vistos </h2>  
+<style>
+    .imagem-saltando {
+      width: 200px;
+      transition: transform 0.3s ease;
+    }
+
+    .imagem-saltando:hover {
+      transform: scale(1.1); /* aumenta 10% */
+    }
+</style>          
+    <table style="color: white;">
+        <tr>
+            <td>
+                <a href="https://www.netflix.com/br/title/80189221" target="_blank">
+                    <img style="width: 300px;" src="https://i.ytimg.com/vi/OJCbEude3_E/maxresdefault.jpg" alt="Imagem" class="imagem-saltando">
+                </a>
+            </td>
+            <td>
+                <a href="https://www.netflix.com/br/title/70271486" target="_blank">
+                    <img style="width: 300px;" src="https://m.media-amazon.com/images/S/pv-target-images/e20ecb52624900bded200de13681216cc4f9b3e67c0ceb1d653748707bc2635d.jpg" alt="Imagem" class="imagem-saltando">
+                </a>
+            </td>
+            <td>
+                <a href="https://www.netflix.com/br/title/81157374" target="_blank">
+                    <img style="width: 300px;" src="https://idris.com.br/dev/wp-content/uploads/2021/06/run-movie-poster.png" alt="Imagem" class="imagem-saltando">
+                </a>
+            </td>
+            <td>
+                <a href="https://www.netflix.com/br/title/81325689" target="_blank">
+                <img style="width: 300px;" src="https://i.ytimg.com/vi/UrkAJDRo_-E/maxresdefault.jpg" alt="Imagem" class="imagem-saltando" > 
+                </a>
+            </td>
+            <td>
+                <a href="https://www.netflix.com/br/title/81334749" target="_blank">
+                <img style="width: 300px;" src="https://trilhadomedo.com/wp-content/uploads/2021/07/Rua-do-Medo-1978-%E2%80%93-Parte-2.jpg" alt="Imagem" class="imagem-saltando" > 
+                </a>
+            </td>
+         </tr>
+    </table>
+    <h2  style="font-family: Arial, Helvetica, sans-serif;color: white;" >Recomendados </h2>
+    <table>
+        <tr>
+            <td>
+                <a href="https://www.netflix.com/br/title/81028870" target="_blank">
+               <img style="width: 300px;" src="https://kolmeia.net/wp-content/uploads/2020/09/o-diabo-nosso-de-cada-dia-netflix.jpg" alt="Imagem" class="imagem-saltando" > 
+                </a>
+            </td>
+            <td>
+                <a href="https://www.netflix.com/br/title/80179245" target="_blank">
+               <img style="width: 300px;" src="https://img53.tokyvideo.com/videos/472/472239/previews/previews_0012_custom_1705788102.8746.jpg" alt="Imagem" class="imagem-saltando" > 
+                </a>
+            </td>
+            <td>
+                <a href="https://www.netflix.com/br/title/80211991" target="_blank">
+               <img style="width: 300px;" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhrcFaSx16jCi5HRA_O7a_SnNeD7Vncspe8CV9TeXxbS1U3vDw7I-WS8FjxhkQ0YZ11sljdoaqWKDjE79yy70g-056Iyt_0Ls1rdfva9tuJ8f8dSMJ1x8wSjQaUx5MNPKMgbO4_9Jcu-wsy894ruRK_IvRiE9pjs0xy0xfzGV-FEGk_gHqstwsIOGj34Mw-/s1280/voc%C3%AA-capa.jpg" alt="Imagem" class="imagem-saltando" > 
+                </a>
+            </td>
+            <td>
+                <a href="https://www.netflix.com/br/title/81504326" target="_blank">
+               <img style="width: 300px;" src="https://i.ytimg.com/vi/l3Yl7b_APXc/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCbJnqU4E5sRZmLRSDmo6sraL04vg" alt="Imagem" class="imagem-saltando" > 
+                </a>
+            </td>
+            <td>
+                <a href="https://www.netflix.com/br/title/81388078" target="_blank">
+               <img style="width: 300px;" src="https://i.ytimg.com/vi/gyd3X62IcEM/maxresdefault.jpg" alt="Imagem" class="imagem-saltando" > 
+                </a>
+            </td>
+        </tr>
+    </table>
+    <a href="eu.html" target="_blank" style="width: 100px;"><footer>
+      <font color="white" style="font-size: 10px; font-family:Arial, Helvetica, sans-serif" >&copy;
+        iris.rodrigues@germinare.org.br&reg;</font>
+  </footer></a>
+    
+</body>
+</html>
